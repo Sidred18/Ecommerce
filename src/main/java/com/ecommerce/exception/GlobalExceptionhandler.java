@@ -15,4 +15,8 @@ public class GlobalExceptionhandler{
 	public ResponseEntity<String> duplicateResource(DuplicateResourceException e){
 		return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
 	}
+	@ExceptionHandler(BadCredentialsException.class)
+	public ResponseEntity<String> badCredentialsException(BadCredentialsException e){
+		return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+	}
 }
